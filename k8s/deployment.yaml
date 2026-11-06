@@ -1,0 +1,26 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: auction-reliability
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: auction-reliability
+  template:
+    metadata:
+      labels:
+        app: auction-reliability
+    spec:
+      containers:
+        - name: api
+          image: auction-reliability:latest
+          ports:
+            - containerPort: 8080
+          resources:
+            requests:
+              cpu: "250m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
