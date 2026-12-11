@@ -1,0 +1,40 @@
+{
+  "checked_on": "2026-12-11",
+  "sources": [
+    {
+      "country": "nl",
+      "id": "nl_baseline_defaults",
+      "title": "Internal marketplace operational SLO defaults (outage drill 30s/60s, FinOps 1.5x, support 60m/72h, auction extend 5%)",
+      "source_url": "internal:baseline-service-defaults",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "country": "de",
+      "id": "de_bgb_355_withdrawal_period",
+      "title": "BGB § 355 Widerrufsrecht bei Verbraucherverträgen (14-day withdrawal period)",
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__355.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "country": "de",
+      "id": "de_bgb_357_refund_deadline",
+      "title": "BGB § 357 Rechtsfolgen des Widerrufs (14-day refund deadline and payment method rule)",
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__357.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "country": "de",
+      "id": "de_bgb_312g_online_auction_scope",
+      "title": "BGB § 312g Widerrufsrecht (publicly accessible auction exception scope)",
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__312g.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "country": "de",
+      "id": "de_bgb_327n_outage_proration_refund",
+      "title": "BGB § 327n Minderung / § 327o Vertragsbeendigung digitaler Produkte (14-day prorated defect refund)",
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__327n.html",
+      "checked_on": "2026-12-11"
+    }
+  ]
+}

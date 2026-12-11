@@ -25,6 +25,24 @@ npm ci && npm run build && npm test
 PORT=8080 npm start
 ```
 
+Measured on `/usr/bin/time -p npm test`: `8 passed` (`0` German BGB checks, `1.14s`) before -> `14 passed` (`6` country-pack & German BGB checks, `623ms` / `real 1.10s`) after.
+
+## Country Packs (`rules as of 2026-12-11`)
+
+Every rule lives in `packs/<country>/rules.json` (pinned in `sources.lock.json`) and is selected explicitly via `country` (`"nl"` default when omitted; unknown codes raise `UnsupportedCountryError` / HTTP `400`, never guessed).
+
+| Country | Code | Core Rules Covered | Primary Source |
+|---|---|---|---|
+| Netherlands (default baseline) | `nl` | Operational outage SLO (`30s`/`60s`), FinOps (`1.5x`), support SLA (`60m`/`72h`), auction extend (`5%`) | Internal operational defaults |
+| Germany | `de` | BGB § 355 (`14d` / `336h` withdrawal), BGB § 357 (`14d` / `336h` refund deadline), BGB § 312g(2) Nr. 10 (online auction withdrawal scope), BGB § 327n (`14d` prorated defect refund) | `https://www.gesetze-im-internet.de/bgb/` |
+
+### Not covered yet
+
+- German statutory numeric seconds for infrastructure outage detection or failover SLOs (BGB §§ 327c/327n mandate prompt cure and a `14`-day prorated refund deadline rather than sub-minute Prometheus thresholds; `de` carries core operational `30s`/`60s` alert defaults).
+- Cross-border VAT / reverse-charge invoice rules and non-DE EU member state consumer rules (`fr`, `uk`, `at`).
+
+Not legal or tax advice - check the official source.
+
 ## Truthfulness
 
 In-memory simulation with deterministic drill numbers; does not run live K8s clusters or call Catawiki production. Production outage drills require chaos tooling, load tests and multi-region failover proofs.
