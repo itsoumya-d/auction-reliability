@@ -1,0 +1,47 @@
+{
+  "country": "nl",
+  "name": "Netherlands (baseline marketplace operational defaults)",
+  "checked_on": "2026-12-11",
+  "rules": [
+    {
+      "id": "nl_outage_drill_slo",
+      "what": "Outage detection and failover operational SLO thresholds",
+      "values": {
+        "max_detected_seconds": 30,
+        "max_failover_seconds": 60,
+        "simulated_detected_seconds": 12,
+        "simulated_failover_seconds": 38
+      },
+      "source_url": "internal:baseline-service-defaults",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "nl_finops_anomaly_ratio",
+      "what": "FinOps cost anomaly alert multiplier threshold",
+      "values": {
+        "max_cost_ratio": 1.5
+      },
+      "source_url": "internal:baseline-service-defaults",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "nl_refund_support_slo",
+      "what": "Marketplace refund and customer support response/resolution operational SLA",
+      "values": {
+        "max_first_response_minutes": 60,
+        "max_resolution_hours": 72
+      },
+      "source_url": "internal:baseline-service-defaults",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "nl_auction_extend_ratio",
+      "what": "Minimum affected-bid fraction triggering automatic auction extension",
+      "values": {
+        "min_affected_bid_ratio": 0.05
+      },
+      "source_url": "internal:baseline-service-defaults",
+      "checked_on": "2026-12-11"
+    }
+  ]
+}

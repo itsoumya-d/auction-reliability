@@ -1,0 +1,54 @@
+{
+  "country": "de",
+  "name": "Germany (BGB distance commerce, withdrawal, and digital defect refund rules)",
+  "checked_on": "2026-12-11",
+  "rules": [
+    {
+      "id": "de_bgb_355_withdrawal_period",
+      "what": "Statutory consumer withdrawal period in days and hours for distance marketplace contracts (Widerrufsfrist)",
+      "values": {
+        "withdrawal_days": 14,
+        "withdrawal_hours": 336
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__355.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "de_bgb_357_refund_deadline",
+      "what": "Statutory maximum refund return deadline upon consumer withdrawal (14 days = 336 hours; operational first response stays 60 min)",
+      "values": {
+        "max_first_response_minutes": 60,
+        "max_resolution_hours": 336,
+        "same_payment_method_required": true
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__357.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "de_bgb_327n_outage_proration_refund",
+      "what": "Statutory 14-day refund deadline for prorated fee reductions on digital product downtime or defects; carries operational outage/FinOps thresholds from core",
+      "values": {
+        "proration_refund_max_days": 14,
+        "proration_refund_max_hours": 336,
+        "max_detected_seconds": 30,
+        "max_failover_seconds": 60,
+        "simulated_detected_seconds": 12,
+        "simulated_failover_seconds": 38,
+        "max_cost_ratio": 1.5,
+        "min_affected_bid_ratio": 0.05
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__327n.html",
+      "checked_on": "2026-12-11"
+    },
+    {
+      "id": "de_bgb_312g_online_auction_scope",
+      "what": "Online-only marketplace auctions fall outside BGB 312g(2) Nr. 10 public-auction exemption and retain consumer withdrawal and refund protections",
+      "values": {
+        "public_auction_exempt": false,
+        "distance_withdrawal_applies": true
+      },
+      "source_url": "https://www.gesetze-im-internet.de/bgb/__312g.html",
+      "checked_on": "2026-12-11"
+    }
+  ]
+}
