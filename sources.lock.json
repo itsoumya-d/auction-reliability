@@ -1,5 +1,5 @@
 {
-  "checked_on": "2026-12-11",
+  "checked_on": "2026-12-20",
   "sources": [
     {
       "country": "nl",
@@ -35,6 +35,27 @@
       "title": "BGB § 327n Minderung / § 327o Vertragsbeendigung digitaler Produkte (14-day prorated defect refund)",
       "source_url": "https://www.gesetze-im-internet.de/bgb/__327n.html",
       "checked_on": "2026-12-11"
+    },
+    {
+      "country": "sg",
+      "id": "sg_cpfta_reg4_cooling_off_period",
+      "title": "Consumer Protection (Fair Trading) (Cancellation of Contracts) Regulations 2009 reg 4 (5-business-day cancellation period and 3-month extension)",
+      "source_url": "https://sso.agc.gov.sg/SL/CPFTA2003-RG1?DocDate=20241217&ProvIds=P12-",
+      "checked_on": "2026-12-20"
+    },
+    {
+      "country": "sg",
+      "id": "sg_cpfta_reg5_refund_deadline",
+      "title": "Consumer Protection (Fair Trading) (Cancellation of Contracts) Regulations 2009 reg 5 (60-day refund deadline and SGD 30,000 cap)",
+      "source_url": "https://sso.agc.gov.sg/SL/CPFTA2003-RG1?DocDate=20241217&ProvIds=P14-",
+      "checked_on": "2026-12-20"
+    },
+    {
+      "country": "sg",
+      "id": "sg_cpfta_s14_lemon_law_presumption",
+      "title": "Consumer Protection (Fair Trading) Act 2003 Part 3 s 14(3) (6-month presumption of non-conformity at delivery)",
+      "source_url": "https://sso.agc.gov.sg/Act/CPFTA2003?ProvIds=P13-",
+      "checked_on": "2026-12-20"
     }
   ]
 }

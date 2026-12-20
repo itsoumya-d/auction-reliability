@@ -1,0 +1,44 @@
+{
+  "country": "sg",
+  "name": "Singapore (CPFTA cancellation, refund deadline, and non-conforming goods rules)",
+  "checked_on": "2026-12-20",
+  "rules": [
+    {
+      "id": "sg_cpfta_reg4_cooling_off_period",
+      "what": "Statutory cancellation period in business days (excluding Saturdays, Sundays and public holidays) for regulated contracts, extended by 3 months if Regulation 3A/3B is contravened",
+      "values": {
+        "cooling_off_business_days": 5,
+        "extended_cancellation_months": 3
+      },
+      "source_url": "https://sso.agc.gov.sg/SL/CPFTA2003-RG1?DocDate=20241217&ProvIds=P12-",
+      "checked_on": "2026-12-20"
+    },
+    {
+      "id": "sg_cpfta_reg5_refund_deadline",
+      "what": "Statutory maximum supplier repayment and security return deadline upon cancellation of a regulated contract (60 days = 1440 hours; Reg 5(5) action limit SGD 30,000; operational first response stays 60 min)",
+      "values": {
+        "refund_deadline_days": 60,
+        "max_first_response_minutes": 60,
+        "max_resolution_hours": 1440,
+        "max_claim_sgd": 30000
+      },
+      "source_url": "https://sso.agc.gov.sg/SL/CPFTA2003-RG1?DocDate=20241217&ProvIds=P14-",
+      "checked_on": "2026-12-20"
+    },
+    {
+      "id": "sg_cpfta_s14_lemon_law_presumption",
+      "what": "Statutory 6-month presumption period after delivery that non-conforming goods failed to conform at delivery under CPFTA Part 3 section 14(3)",
+      "values": {
+        "non_conforming_presumption_months": 6,
+        "max_detected_seconds": 30,
+        "max_failover_seconds": 60,
+        "simulated_detected_seconds": 12,
+        "simulated_failover_seconds": 38,
+        "max_cost_ratio": 1.5,
+        "min_affected_bid_ratio": 0.05
+      },
+      "source_url": "https://sso.agc.gov.sg/Act/CPFTA2003?ProvIds=P13-",
+      "checked_on": "2026-12-20"
+    }
+  ]
+}

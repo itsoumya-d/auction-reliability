@@ -25,9 +25,9 @@ npm ci && npm run build && npm test
 PORT=8080 npm start
 ```
 
-Measured on `/usr/bin/time -p npm test`: `8 passed` (`0` German BGB checks, `1.14s`) before -> `14 passed` (`6` country-pack & German BGB checks, `623ms` / `real 1.10s`) after.
+Measured on `/usr/bin/time -p npm test`: `12 passed | 6 failed` (`0/4` Singapore CPFTA checks, `523ms` / `real 1.16s`) before -> `18 passed` (`4/4` Singapore CPFTA checks, `473ms` / `real 0.86s`) after adding `packs/sg/rules.json`.
 
-## Country Packs (`rules as of 2026-12-11`)
+## Country Packs (`rules as of 2026-12-20`)
 
 Every rule lives in `packs/<country>/rules.json` (pinned in `sources.lock.json`) and is selected explicitly via `country` (`"nl"` default when omitted; unknown codes raise `UnsupportedCountryError` / HTTP `400`, never guessed).
 
@@ -35,10 +35,12 @@ Every rule lives in `packs/<country>/rules.json` (pinned in `sources.lock.json`)
 |---|---|---|---|
 | Netherlands (default baseline) | `nl` | Operational outage SLO (`30s`/`60s`), FinOps (`1.5x`), support SLA (`60m`/`72h`), auction extend (`5%`) | Internal operational defaults |
 | Germany | `de` | BGB § 355 (`14d` / `336h` withdrawal), BGB § 357 (`14d` / `336h` refund deadline), BGB § 312g(2) Nr. 10 (online auction withdrawal scope), BGB § 327n (`14d` prorated defect refund) | `https://www.gesetze-im-internet.de/bgb/` |
+| Singapore | `sg` | CPFTA Cancellation Regs reg 4 (`5` business days cooling-off, `3` months extension on reg 3A/3B breach), reg 5 (`60d` / `1440h` refund deadline, SGD `30,000` claim cap), CPFTA s 14(3) (`6` months non-conforming goods presumption) | `https://sso.agc.gov.sg/SL/CPFTA2003-RG1?DocDate=20241217&ProvIds=P12-` · `https://sso.agc.gov.sg/Act/CPFTA2003?ProvIds=P13-` |
 
 ### Not covered yet
 
 - German statutory numeric seconds for infrastructure outage detection or failover SLOs (BGB §§ 327c/327n mandate prompt cure and a `14`-day prorated refund deadline rather than sub-minute Prometheus thresholds; `de` carries core operational `30s`/`60s` alert defaults).
+- Singapore CPFTA change-of-mind cooling-off for standard online retail goods (no statutory fixed-day right outside regulated contracts under CPFTA2003-RG1), numeric repair/replacement deadlines ("reasonable time" under CPFTA s 15(5)), and GST/cross-border tax invoicing (`sg` carries core operational `30s`/`60s` alert defaults).
 - Cross-border VAT / reverse-charge invoice rules and non-DE EU member state consumer rules (`fr`, `uk`, `at`).
 
 Not legal or tax advice - check the official source.
