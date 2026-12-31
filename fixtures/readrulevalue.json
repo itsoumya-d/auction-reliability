@@ -1,0 +1,594 @@
+{
+  "unit": "readrulevalue",
+  "source": "src/pack.ts:readRuleValue",
+  "cases": [
+    {
+      "name": "lookup_int",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "alert_seconds",
+        60
+      ],
+      "expected": 30
+    },
+    {
+      "name": "lookup_bool_true",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "enabled",
+        false
+      ],
+      "expected": true
+    },
+    {
+      "name": "lookup_bool_false",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "strict_mode",
+        true
+      ],
+      "expected": false
+    },
+    {
+      "name": "lookup_retries",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "max_retries",
+        1
+      ],
+      "expected": 5
+    },
+    {
+      "name": "fallback_int",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "missing_numeric",
+        77
+      ],
+      "expected": 77
+    },
+    {
+      "name": "fallback_bool",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "missing_flag",
+        true
+      ],
+      "expected": true
+    },
+    {
+      "name": "empty_key_uses_fallback",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "",
+        15
+      ],
+      "expected": 15
+    },
+    {
+      "name": "zero_value_found",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "zero_grace",
+        99
+      ],
+      "expected": 0
+    },
+    {
+      "name": "limit_max_safe_int",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "limit_timeout",
+        0
+      ],
+      "expected": 9007199254740991
+    },
+    {
+      "name": "negative_value_found",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "negative_offset",
+        5
+      ],
+      "expected": -10
+    },
+    {
+      "name": "unicode_key_lookup",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "clé_日本語",
+        0
+      ],
+      "expected": 42
+    },
+    {
+      "name": "duplicate_key_first_wins",
+      "args": [
+        {
+          "country": "nl",
+          "name": "Netherlands",
+          "checked_on": "2026-12-30",
+          "rules": [
+            {
+              "id": "r1",
+              "what": "Alert threshold",
+              "values": {
+                "alert_seconds": 30,
+                "enabled": true,
+                "max_retries": 5
+              },
+              "source_url": "https://example.org/r1",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r2",
+              "what": "Zero and unicode",
+              "values": {
+                "zero_grace": 0,
+                "limit_timeout": 9007199254740991,
+                "negative_offset": -10,
+                "clé_日本語": 42,
+                "dup_key": 100
+              },
+              "source_url": "https://example.org/r2",
+              "checked_on": "2026-12-30"
+            },
+            {
+              "id": "r3",
+              "what": "Second dup",
+              "values": {
+                "dup_key": 999,
+                "strict_mode": false
+              },
+              "source_url": "https://example.org/r3",
+              "checked_on": "2026-12-30"
+            }
+          ]
+        },
+        "dup_key",
+        0
+      ],
+      "expected": 100
+    }
+  ]
+}
