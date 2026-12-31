@@ -48,3 +48,13 @@ Not legal or tax advice - check the official source.
 ## Truthfulness
 
 In-memory simulation with deterministic drill numbers; does not run live K8s clusters or call Catawiki production. Production outage drills require chaos tooling, load tests and multi-region failover proofs.
+
+## Native core (Go)
+
+`go/readrulevalue` is the Go version of `readRuleValue` in `src/pack.ts`. It looks up numeric or boolean rule values across a declarative country pack using only the Go standard library.
+
+Why native: It runs without a Node runtime, enforces strict fallback typing, and preserves deterministic rule lookup order.
+
+Run its tests: `cd go && go test -race ./...`
+
+Parity: the Go code and the original give the same answer on all 12 cases of `fixtures/readrulevalue.json`, which `scripts/native_fixtures.mjs` writes by running the original.
