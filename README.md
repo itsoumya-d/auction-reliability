@@ -45,6 +45,12 @@ Every rule lives in `packs/<country>/rules.json` (pinned in `sources.lock.json`)
 
 Not legal or tax advice - check the official source.
 
+## How it stays current
+
+- **What is watched:** every non-internal `source_url` pinned in `sources.lock.json` (`de` BGB §§ 355, 357, 312g, 327n and `sg` CPFTA regs 4, 5, s 14).
+- **When it runs:** daily at `06:17 UTC` via `.github/workflows/watch.yml` (and on demand via `workflow_dispatch`), running `python3 scripts/watch.py`. Unreachable or blocked sites are caught, listed in the run summary, and retried the next day (script always exits `0`).
+- **Human approval:** the workflow never edits `packs/*/rules.json`. When a stripped-text SHA-256 hash changes, it commits `watch/<country>/<YYYY-MM-DD>.json` plus `watch/latest.json` and opens a `Source changed: <what>` issue for a human to review. At runtime, `checkPackFreshness()` reads `COUNTRY` and `TZ` (default: `nl` and system time zone) and warns if `pack.checked_on` lags `watch/latest.json`.
+
 ## Truthfulness
 
 In-memory simulation with deterministic drill numbers; does not run live K8s clusters or call Catawiki production. Production outage drills require chaos tooling, load tests and multi-region failover proofs.
