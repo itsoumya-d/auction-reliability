@@ -1,5 +1,5 @@
 import Fastify from "fastify";
-import { UnsupportedCountryError } from "./pack.js";
+import { checkPackFreshness, UnsupportedCountryError } from "./pack.js";
 import { ReliabilityService, ValidationError } from "./service.js";
 
 export function buildApp() {
@@ -13,7 +13,10 @@ export function buildApp() {
     throw err;
   });
 
-  app.get("/health", async () => ({ status: "ok", service: "auction-reliability" }));
+  app.get("/health", async () => {
+    const freshness = checkPackFreshness(undefined, { warn: (msg) => console.warn(msg) });
+    return { status: "ok", service: "auction-reliability", freshness };
+  });
 
   app.post<{ Body: { scenario?: string; country?: string } }>("/drills/outage", async (req) => {
     try {
